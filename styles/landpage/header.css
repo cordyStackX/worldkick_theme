@@ -1,0 +1,202 @@
+header {
+    width: 100dvw;
+    height: 120px;
+    margin: 0 auto;
+    position: fixed;
+    top: 0;
+    z-index: 9999;
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px); /* for Safari */
+}
+.expnadable_div {
+    width: 100%;
+    height: 500px;
+    transform: translateY(-100%);
+    position: fixed;
+    top: 0;
+    z-index: -1;
+    background-color: var(--foreground-white);
+    transition: all 1s ease;
+    opacity: 0;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: flex-start;
+    padding: 9rem;
+}
+.expnadable_div div, .expnadable_div ul {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-flow: column;
+}
+.expnadable_div li {
+    margin: 30px 0 0 40px;
+    opacity: 0.8;
+    font-size: 0.8rem;
+    width: 400px;
+}
+.expnadable_div h2 {
+    margin: 0 0 20px 0;
+}
+.header_wrapper {
+    width: min(100dvw, var(--max-width));
+    height: inherit;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+}
+header:hover .expnadable_div {
+    transform: translateY(0);
+    opacity: 1;
+}
+figure {
+    overflow: hidden;
+    width: 20%;
+    height: 130px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+figure img {
+    width: min(280px, 100%);
+    margin-top: clamp(20px, 0.5rem + 1vw, 40px);
+}
+nav {
+    width: 40%;
+    height: auto;
+}
+nav ul {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+nav li {
+    cursor: pointer;
+    list-style: none;
+    font-size: clamp(0.5rem, 0.5rem + 1vw, 1rem);
+    margin: 0 clamp(15px, 0.5rem + 1vw, 25px);
+}
+nav a {
+    color: inherit;
+    text-decoration: none;
+    display: block;
+    padding: 8px 0;
+}
+nav a:hover {
+    opacity: 0.75;
+}
+.search {
+    position: relative;
+    width: 20%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.search span {
+    position: absolute;
+    right: 15px;
+}
+.search img {
+    width: 18px;
+}
+.search input {
+    width: 100%;
+    height: 40px;
+    padding: 0 10px;
+    border: 1px solid var(--foreground-black);
+    border-radius: 4px;
+}
+.search-results {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    max-height: 360px;
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.98);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+    padding: 8px;
+    z-index: 10000;
+    backdrop-filter: blur(16px);
+}
+.search-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.18s ease, transform 0.18s ease;
+}
+.search-item:hover {
+    background: rgba(0, 0, 0, 0.04);
+    transform: translateY(-1px);
+}
+.search-item img {
+    width: 54px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex: 0 0 auto;
+}
+.search-item span {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.search-item strong {
+    font-size: 0.92rem;
+    line-height: 1.2;
+}
+.search-item small {
+    opacity: 0.7;
+    font-size: 0.8rem;
+}
+.search-empty {
+    padding: 14px 12px;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+.icons {
+    width: 20%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.icons span {
+    margin: 0 10px;
+    cursor: pointer;
+}
+.cart-link-wrap {
+    position: relative;
+}
+.cart-link-wrap a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.35);
+}
