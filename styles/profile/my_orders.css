@@ -99,14 +99,14 @@
 }
 .product_sale_cons_status h3 {
     position: absolute;
-    right: 60px;
+    right: 50px;
     top: 36%;
-    font-size: 16px;
+    font-size: 13px;
 }
 .product_sale_cons_status_icons {
     position: absolute;
-    right: 150px;
-    top: 30%;
+    right: 170px;
+    top: 13px;
     padding: 1px 3px;
     border-radius: 20px;
     background-color: #DCFCE7;

@@ -53,9 +53,10 @@
     position: absolute;
     padding: 1px 16px;
     left: 13px;
-    bottom: 160px;
+    bottom: 130px;
     color: #fff;
     border-radius: 20px;
+    z-index: 2;
 }
 .fx_display_sales {
     position: absolute;
@@ -64,6 +65,7 @@
     bottom: 0;
     color: #fff;
     border-radius: 20px;
+    z-index: 2;
 }
 .shops_content_product p {
     opacity: 0.5;

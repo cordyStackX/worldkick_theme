@@ -6,6 +6,26 @@
             .replace(/^-+|-+$/g, '');
     }
 
+    function expandGenderFilters(filters) {
+        var aliases = {
+            men: ['men', 'man'],
+            man: ['man', 'men'],
+            women: ['women', 'woman'],
+            woman: ['woman', 'women'],
+            unisex: ['unisex']
+        };
+
+        return filters.reduce(function (acc, filter) {
+            var variants = aliases[filter] || [filter];
+            variants.forEach(function (variant) {
+                if (acc.indexOf(variant) === -1) {
+                    acc.push(variant);
+                }
+            });
+            return acc;
+        }, []);
+    }
+
     function getCheckedValues(container) {
         return Array.from(container.querySelectorAll('input[type="checkbox"]:checked')).map(function (input) {
             return normalize(input.parentElement ? input.parentElement.textContent : input.value);
@@ -17,6 +37,7 @@
             .split(',')
             .map(normalize)
             .filter(Boolean);
+        var expandedGenderFilters = expandGenderFilters(genderFilters);
 
         if (brandFilters.length && !brandFilters.some(function (filter) {
             return tags.some(function (tag) {
@@ -26,7 +47,7 @@
             return false;
         }
 
-        if (genderFilters.length && !genderFilters.some(function (filter) {
+        if (expandedGenderFilters.length && !expandedGenderFilters.some(function (filter) {
             return tags.some(function (tag) {
                 return tag.indexOf(filter) !== -1;
             });

@@ -26,6 +26,11 @@ $product_description = $product ? $product->get_description() : '';
 $product_short_description = $product ? $product->get_short_description() : '';
 $product_image  = $product ? get_the_post_thumbnail_url( $product->get_id(), 'full' ) : '';
 $product_image  = $product_image ? $product_image : get_theme_file_uri( 'assets/image/pd-img1.png' );
+$product_term_slugs = $product ? wp_get_post_terms( $product->get_id(), 'product_cat', array( 'fields' => 'slugs' ) ) : array();
+$product_brand_terms = array_values( array_intersect( $product_term_slugs, array( 'nike', 'adidas', 'addidas', 'new-balance' ) ) );
+$product_gender_terms = array_values( array_intersect( $product_term_slugs, array( 'men', 'women', 'unisex' ) ) );
+$product_display_brand = ! empty( $product_brand_terms ) ? ucwords( str_replace( '-', ' ', $product_brand_terms[0] ) ) : wp_strip_all_tags( $product_brand );
+$product_display_category = ! empty( $product_gender_terms ) ? ucwords( str_replace( '-', ' ', $product_gender_terms[0] ) ) . ' * ' . $product_display_brand : $product_display_brand;
 $product_gallery_ids = $product ? $product->get_gallery_image_ids() : array();
 $product_gallery_images = array();
 
@@ -88,13 +93,13 @@ if ( empty( $size_options ) ) {
             <div class="product-grid">
                 <div class="product-images">
                     <div class="thumbs-strip">
-                        <?php foreach ( $product_gallery_images as $gallery_image ) : ?>
-                            <img src="<?php echo esc_url( $gallery_image ); ?>" alt="thumb">
+                        <?php foreach ( $product_gallery_images as $thumb_index => $gallery_image ) : ?>
+                            <img src="<?php echo esc_url( $gallery_image ); ?>" alt="thumb" data-thumb-index="<?php echo esc_attr( $thumb_index ); ?>" <?php echo 0 === $thumb_index ? 'class="is-active-thumb"' : ''; ?>>
                         <?php endforeach; ?>
                     </div>
                     <div class="main-image">
                         <div class="product-image-frame">
-                            <img src="<?php echo esc_url( $product_image ); ?>" alt="Product Image">
+                            <img src="<?php echo esc_url( $product_image ); ?>" alt="Product Image" data-main-product-image>
                         </div>
                     </div>
                 </div>
@@ -103,7 +108,17 @@ if ( empty( $size_options ) ) {
                     <p class="product-brand"><?php echo esc_html( wp_strip_all_tags( $product_brand ) ); ?></p>
                     <div class="title-row">
                         <h1 class="product-title"><?php echo esc_html( $product_title ); ?></h1>
-                        <button class="share-btn" aria-label="Share">&#9825;</button>
+                        <span class="wishlist share-btn" role="button" tabindex="0" aria-label="Add to wishlist" aria-pressed="false" data-wishlist-item='<?php echo esc_attr( wp_json_encode( array(
+                            'id'       => $product ? $product->get_id() : 0,
+                            'name'     => $product_title,
+                            'brand'    => $product_display_category,
+                            'price'    => wp_strip_all_tags( $product_price ),
+                            'image'    => $product_image,
+                            'url'      => add_query_arg( 'product_id', $product ? $product->get_id() : 0, home_url( '/product-details/' ) ),
+                            'category' => $product_display_category,
+                        ) ) ); ?>'>
+                            &#9825;
+                        </span>
                     </div>
                     <div class="price-row">
                         <span class="price"><?php echo wp_kses_post( $product_price ); ?></span>
@@ -180,6 +195,30 @@ if ( empty( $size_options ) ) {
             qtyInput.value = current + 1;
         });
     });
+
+    (function() {
+        var productImages = document.querySelector('.product-images');
+        if (!productImages) return;
+
+        var mainImage = productImages.querySelector('[data-main-product-image]');
+        var thumbs = productImages.querySelectorAll('.thumbs-strip img');
+
+        if (!mainImage || !thumbs.length) return;
+
+        function setActiveThumb(activeThumb) {
+            thumbs.forEach(function(thumb) {
+                thumb.classList.toggle('is-active-thumb', thumb === activeThumb);
+            });
+        }
+
+        thumbs.forEach(function(thumb) {
+            thumb.addEventListener('click', function() {
+                if (!thumb.src) return;
+                mainImage.src = thumb.src;
+                setActiveThumb(thumb);
+            });
+        });
+    })();
 
     (function() {
         var form = document.querySelector('[data-cart-form]');

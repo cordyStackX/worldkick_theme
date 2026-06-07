@@ -40,6 +40,9 @@ if ( ! function_exists( 'mytheme_render_home_products_section' ) ) {
             $image   = get_the_post_thumbnail_url( get_the_ID(), 'woocommerce_thumbnail' );
             $image   = $image ? $image : wc_placeholder_img_src();
             $details_url = add_query_arg( 'product_id', get_the_ID(), home_url( '/product-details/' ) );
+            $term_slugs = wp_get_post_terms( get_the_ID(), 'product_cat', array( 'fields' => 'slugs' ) );
+            $brand_terms = array_values( array_intersect( $term_slugs, array( 'nike', 'adidas', 'addidas', 'new-balance' ) ) );
+            $display_brand = ! empty( $brand_terms ) ? strtoupper( str_replace( '-', ' ', $brand_terms[0] ) ) : strtoupper( wp_strip_all_tags( $product->get_attribute( 'pa_brand' ) ? $product->get_attribute( 'pa_brand' ) : 'NIKE' ) );
 
             echo '<div class="shop_card' . ( $is_in_stock ? '' : ' is-out-of-stock' ) . '"' . ( $is_in_stock ? ' onclick="window.location.href=\'' . esc_url_raw( $details_url ) . '\'"' : '' ) . '>';
             if ( $badge ) {
@@ -48,9 +51,8 @@ if ( ! function_exists( 'mytheme_render_home_products_section' ) ) {
             echo '<div class="product-image-frame">';
             echo '<img src="' . esc_url( $image ) . '" alt="pr_1">';
             echo '</div>';
-            echo '<p>' . esc_html( strtoupper( wp_strip_all_tags( $product->get_attribute( 'pa_brand' ) ? $product->get_attribute( 'pa_brand' ) : 'NIKE' ) ) ) . '</p>';
+            echo '<p>' . esc_html( $display_brand ) . '</p>';
             echo '<h4>' . esc_html( $product->get_name() ) . '</h4>';
-            echo '<p style="text-align: center;">(1,234)</p>';
             echo '<h2>' . wp_kses_post( $price ) . '</h2>';
             echo '<p style="margin-top: 8px; font-size: 12px; color: ' . esc_attr( $is_in_stock ? '#16A34A' : '#DC2626' ) . ';">' . esc_html( $is_in_stock ? 'In Stock' : 'Out of Stock' ) . '</p>';
             echo '</div>';

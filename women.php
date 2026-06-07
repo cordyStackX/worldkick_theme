@@ -61,6 +61,8 @@ get_header();
                         $term_slugs = wp_get_post_terms( get_the_ID(), 'product_cat', array( 'fields' => 'slugs' ) );
                         $brand_terms = array_values( array_intersect( $term_slugs, array( 'nike', 'adidas', 'addidas', 'new-balance' ) ) );
                         $gender_terms = array_values( array_intersect( $term_slugs, array( 'men', 'women', 'unisex' ) ) );
+                        $display_brand = ! empty( $brand_terms ) ? ucwords( str_replace( '-', ' ', $brand_terms[0] ) ) : 'Women';
+                        $display_category = ! empty( $gender_terms ) ? ucwords( str_replace( '-', ' ', $gender_terms[0] ) ) . ' * ' . $display_brand : 'Women';
                         $details_url = add_query_arg( 'product_id', get_the_ID(), home_url( '/product-details/' ) );
                         ?>
                         <div class="product_sale_cons_relative" data-tags="<?php echo esc_attr( implode( ',', array_unique( array_merge( $term_slugs, $brand_terms, $gender_terms ) ) ) ); ?>">
@@ -76,11 +78,11 @@ get_header();
                             <span class="wishlist" role="button" tabindex="0" aria-label="Add to wishlist" data-wishlist-item='<?php echo esc_attr( wp_json_encode( array(
                                 'id'       => get_the_ID(),
                                 'name'     => get_the_title(),
-                                'brand'    => 'Women',
+                                'brand'    => $display_category,
                                 'price'    => wp_strip_all_tags( $price ),
                                 'image'    => $image,
                                 'url'      => $details_url,
-                                'category' => 'Women',
+                                'category' => $display_category,
                             ) ) ); ?>'>
                                 <img src="<?php echo esc_url( get_theme_file_uri( 'assets/heart_wishlist.png' ) ); ?>" alt="wishlist" title="wishlist">
                             </span>
